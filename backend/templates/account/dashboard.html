@@ -1,0 +1,21 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard | Smart Healthcare</title>
+</head>
+<body>
+    <h1>Welcome to Smart Healthcare</h1>
+
+    <p>You are logged in as {{ request.user.first_name }}.</p>
+
+    <p>Your patient dashboard is ready for the next development step.</p>
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+</body>
+</html>

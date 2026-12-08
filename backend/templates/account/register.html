@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration | Smart Healthcare</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef4ff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 440px;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px #20305018;
+        }
+        h1 { color: #174ea6; margin-top: 0; }
+        p { color: #64748b; }
+        label { display: block; margin: 16px 0 6px; }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+        }
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 13px;
+            border: 0;
+            border-radius: 8px;
+            background: #1769e0;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .message { color: #b91c1c; }
+        a { color: #1769e0; }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <h1>Create your account</h1>
+        <p>Join the Smart Healthcare platform.</p>
+
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label for="full_name">Full name</label>
+            <input id="full_name" name="full_name"
+                   type="text" required autocomplete="name">
+
+            <label for="email">Email address</label>
+            <input id="email" name="email"
+                   type="email" required autocomplete="email">
+
+            <label for="password">Password</label>
+            <input id="password" name="password"
+                   type="password" minlength="8"
+                   required autocomplete="new-password">
+
+            <label for="confirm_password">Confirm password</label>
+            <input id="confirm_password" name="confirm_password"
+                   type="password" minlength="8"
+                   required autocomplete="new-password">
+
+            <button type="submit">Create Account</button>
+        </form>
+    </main>
+</body>
+</html>

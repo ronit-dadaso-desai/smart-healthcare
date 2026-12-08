@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,70 +5,213 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Medical Records</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --bg: #f5f7fa;
+            --surface: #ffffff;
+            --border: #e3e8ee;
+            --text: #1b2733;
+            --muted: #5f6f7e;
+            --primary: #0b6e7a;
+            --primary-dark: #095661;
+            --primary-soft: #e6f3f5;
+            --success-bg: #e8f5ec;
+            --success-text: #1e6b3a;
+            --error-bg: #fdecec;
+            --error-text: #a12626;
+            --radius: 10px;
+        }
+
+        * { box-sizing: border-box; }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f7fb;
+            font-family: "Inter", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
             margin: 0;
-            padding: 30px 16px;
-            color: #263238;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
         }
 
         .container {
-            max-width: 1000px;
-            margin: auto;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 40px 20px 56px;
         }
 
+        a:focus-visible,
+        .btn:focus-visible {
+            outline: 3px solid #7cc4cd;
+            outline-offset: 2px;
+        }
+
+        /* Back link */
+        .back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        .back:hover { color: var(--primary); }
+
+        /* Header */
         .header {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            gap: 12px;
+            align-items: flex-end;
+            gap: 16px;
             flex-wrap: wrap;
-            margin-bottom: 25px;
+            padding-bottom: 24px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid var(--border);
+        }
+        .header h1 {
+            margin: 0 0 4px;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .header p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 15px;
         }
 
+        /* Buttons */
         .btn {
-            display: inline-block;
-            background: #087f8c;
-            color: white;
-            padding: 11px 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary);
+            color: #fff;
+            padding: 11px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: inherit;
             text-decoration: none;
-            border-radius: 7px;
             border: none;
+            border-radius: 8px;
             cursor: pointer;
+            transition: background 0.15s;
+        }
+        .btn:hover { background: var(--primary-dark); }
+
+        .btn-outline {
+            background: var(--surface);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 8px 14px;
+        }
+        .btn-outline:hover {
+            background: var(--primary-soft);
+        }
+
+        /* Messages */
+        .messages {
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            background: var(--success-bg);
+            color: var(--success-text);
+            border: 1px solid #c8e6d1;
+        }
+        .messages.error {
+            background: var(--error-bg);
+            color: var(--error-text);
+            border-color: #f3c7c7;
+        }
+
+        /* Records */
+        .record-list {
+            display: grid;
+            gap: 14px;
         }
 
         .record {
-            background: white;
-            padding: 20px;
-            margin-bottom: 16px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px #00000010;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
         }
+
+        .record-main { min-width: 0; flex: 1; }
 
         .record h3 {
-            margin-top: 0;
-            color: #087f8c;
+            margin: 0 0 10px;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text);
+            overflow-wrap: anywhere;
         }
 
-        .messages {
-            padding: 12px;
-            background: #e4f7e9;
-            border-radius: 7px;
-            margin-bottom: 15px;
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px 18px;
+            font-size: 14px;
+            color: var(--muted);
         }
 
+        .badge {
+            display: inline-block;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .record .description {
+            margin: 12px 0 0;
+            font-size: 14px;
+            color: var(--text);
+            max-width: 70ch;
+        }
+
+        .record-action { flex-shrink: 0; }
+
+        /* Empty state */
         .empty {
-            background: white;
-            padding: 30px;
+            background: var(--surface);
+            border: 1px dashed #c5cfd9;
+            border-radius: var(--radius);
+            padding: 48px 24px;
             text-align: center;
-            border-radius: 10px;
+        }
+        .empty h3 {
+            margin: 0 0 6px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .empty p {
+            margin: 0 0 20px;
+            color: var(--muted);
+            font-size: 15px;
         }
 
-        .back {
-            color: #087f8c;
-            text-decoration: none;
+        @media (max-width: 600px) {
+            .container { padding: 28px 16px 40px; }
+            .header h1 { font-size: 24px; }
+            .header .btn { width: 100%; justify-content: center; }
+            .record { flex-direction: column; gap: 14px; }
+            .record-action,
+            .record-action .btn { width: 100%; justify-content: center; }
         }
     </style>
 </head>
@@ -77,57 +219,55 @@
 <body>
 <div class="container">
 
+    <a class="back" href="{% url 'dashboard' %}">&larr; Back to dashboard</a>
+
     <div class="header">
         <div>
-            <h1>📋 My Medical Records</h1>
-            <p>View your medical reports and health history.</p>
+            <h1>Medical records</h1>
+            <p>Your reports and health history in one place.</p>
         </div>
 
-        <a class="btn" href="{% url 'upload_medical_record' %}">
-            + Upload Report
-        </a>
+        <a class="btn" href="{% url 'upload_medical_record' %}">+ Upload report</a>
     </div>
 
     {% if messages %}
         {% for message in messages %}
-            <div class="messages">{{ message }}</div>
+            <div class="messages{% if message.tags == 'error' %} error{% endif %}" role="status">{{ message }}</div>
         {% endfor %}
     {% endif %}
 
-    {% for record in records %}
-        <div class="record">
-            <h3>{{ record.title }}</h3>
+    <div class="record-list">
+        {% for record in records %}
+            <article class="record">
+                <div class="record-main">
+                    <h3>{{ record.title }}</h3>
 
-            <p><strong>Report Type:</strong> {{ record.record_type }}</p>
-            <p><strong>Report Date:</strong> {{ record.report_date|date:"d M Y" }}</p>
+                    <div class="meta">
+                        <span class="badge">{{ record.record_type }}</span>
+                        <span>{{ record.report_date|date:"d M Y" }}</span>
+                    </div>
 
-            {% if record.description %}
-                <p><strong>Description:</strong> {{ record.description }}</p>
-            {% endif %}
+                    {% if record.description %}
+                        <p class="description">{{ record.description }}</p>
+                    {% endif %}
+                </div>
 
-            {% if record.file %}
-                <p>
-                    <a href="{% url 'download_medical_record' record.id %}">
-                        View / Download Report
-                    </a>
-                </p>
-            {% endif %}
-        </div>
-    {% empty %}
-        <div class="empty">
-            <h3>No medical records yet</h3>
-            <p>Upload your first medical report to get started.</p>
-            <a class="btn" href="{% url 'upload_medical_record' %}">
-                Upload Your First Report
-            </a>
-        </div>
-    {% endfor %}
-
-    <p>
-        <a class="back" href="{% url 'dashboard' %}">
-            ← Back to Dashboard
-        </a>
-    </p>
+                {% if record.file %}
+                    <div class="record-action">
+                        <a class="btn btn-outline" href="{% url 'download_medical_record' record.id %}">
+                            View / download
+                        </a>
+                    </div>
+                {% endif %}
+            </article>
+        {% empty %}
+            <div class="empty">
+                <h3>No medical records yet</h3>
+                <p>Upload your first report to start building your health history.</p>
+                <a class="btn" href="{% url 'upload_medical_record' %}">Upload your first report</a>
+            </div>
+        {% endfor %}
+    </div>
 
 </div>
 </body>

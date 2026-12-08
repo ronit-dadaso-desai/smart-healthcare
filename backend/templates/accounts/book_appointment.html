@@ -1,139 +1,207 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book Appointment | Smart Healthcare</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Appointment | Smart Healthcare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17262b;--body:#3b4c52;--muted:#68797f;--teal:#0b6e68;--deep:#0a3d3f;--soft:#eef3f2;--line:#d9e2e0;--bg:#f6f8f8;--err:#b42318}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Public Sans',Arial,sans-serif;font-size:15px;line-height:1.6;color:var(--body);background:var(--bg)}
+h1,h2,h3{font-family:'Newsreader',Georgia,serif;color:var(--ink);font-weight:500;line-height:1.15}
+a{text-decoration:none;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+.layout{display:flex;min-height:100vh}
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            color: #1e293b;
-        }
+/* sidebar */
+.sidebar{width:260px;flex-shrink:0;background:var(--deep);color:#d4e6e3;padding:32px 0 26px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{font-family:'Newsreader',Georgia,serif;font-size:24px;font-weight:600;color:#fff;letter-spacing:-.3px;padding:0 28px;margin-bottom:34px}
+.brand span{color:#6fd0c5}
+.nav-label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7fa7a3;padding:0 28px;margin:22px 0 8px}
+.nav-label:first-of-type{margin-top:0}
+.nav-link{display:block;color:#c9dcd9;padding:10px 28px;font-size:15px;border-left:3px solid transparent;transition:background .2s,color .2s}
+.nav-link:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-link.active{color:#fff;font-weight:500;background:rgba(255,255,255,.08);border-left-color:#6fd0c5}
+.logout-form{margin-top:auto;padding:22px 28px 0;border-top:1px solid rgba(255,255,255,.14)}
+.logout-btn{width:100%;padding:11px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.logout-btn:hover{background:#fff;color:var(--deep)}
 
-        .container {
-            max-width: 650px;
-            margin: 50px auto;
-            padding: 30px;
-            background: white;
-            border-radius: 14px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-        }
+/* main */
+.main{flex:1;min-width:0;padding:40px 48px 56px;max-width:1160px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:12px}
+.crumb a{color:var(--teal);font-weight:500}
+.crumb a:hover{text-decoration:underline}
+.topbar{padding-bottom:26px;margin-bottom:32px;border-bottom:1px solid var(--line)}
+.topbar h1{font-size:38px;letter-spacing:-.8px}
+.topbar p{color:var(--muted);margin-top:8px;max-width:560px}
 
-        h1 {
-            text-align: center;
-            color: #0f766e;
-        }
+.content{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:start}
 
-        .subtitle {
-            text-align: center;
-            color: #64748b;
-            margin-bottom: 25px;
-        }
+/* messages */
+.messages{list-style:none;margin-bottom:20px}
+.messages li,.msg{background:#e8f5ee;border:1px solid #b7e0c8;border-left:4px solid #1f9d62;color:#14613d;padding:13px 16px;margin-bottom:10px;font-weight:500}
 
-        label {
-            display: block;
-            margin: 14px 0 7px;
-            font-weight: bold;
-        }
+/* form */
+.form-card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--teal);padding:32px 34px}
+.form-card h2{font-size:26px;margin-bottom:4px}
+.form-card .lead{color:var(--muted);margin-bottom:22px}
+.field{margin-bottom:20px}
+.field label{display:block;font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1.5px solid #b9c7c4;border-radius:0;background:#fff;color:var(--ink);font-family:inherit;font-size:15px;transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:120px;resize:vertical}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:#8fa5a1}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(11,110,104,.18)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.errorlist{list-style:none;margin-top:6px;color:var(--err);font-size:13.5px;font-weight:500}
+.nfe .errorlist{background:#fdecea;border:1px solid #f4c3bd;border-left:4px solid var(--err);padding:12px 14px;margin:0 0 20px}
 
-        input, textarea, select {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 7px;
-            font-size: 15px;
-        }
+.actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:8px;padding-top:24px;border-top:1px solid var(--line)}
+.btn{display:inline-block;padding:13px 28px;background:var(--teal);color:#fff;font-family:inherit;font-weight:600;font-size:15px;border:1.5px solid var(--teal);cursor:pointer;transition:background .2s,border-color .2s}
+.btn:hover{background:var(--deep);border-color:var(--deep)}
+.textlink{font-weight:600;color:var(--ink);border-bottom:2px solid var(--teal);padding-bottom:2px;transition:color .2s}
+.textlink:hover{color:var(--teal)}
 
-        input:focus, textarea:focus, select:focus {
-            outline: 2px solid #99f6e4;
-            border-color: #0f766e;
-        }
+/* side */
+.side{display:flex;flex-direction:column;gap:22px}
+.panel{background:#fff;border:1px solid var(--line);padding:26px 28px}
+.panel h3{font-size:22px;margin-bottom:12px}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:11px 0 11px 40px;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--teal);font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center}
+.help{border-left:4px solid var(--teal)}
+.help p{color:var(--muted)}
+.help strong{color:var(--ink)}
 
-        button {
-            width: 100%;
-            margin-top: 22px;
-            padding: 13px;
-            background: #0f766e;
-            color: white;
-            border: none;
-            border-radius: 7px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #115e59;
-        }
-
-        .errorlist {
-            color: #dc2626;
-        }
-
-        .links {
-            text-align: center;
-            margin-top: 20px;
-        }
-
-        a {
-            color: #0f766e;
-            text-decoration: none;
-            margin: 0 8px;
-        }
-
-        .messages {
-            color: #15803d;
-        }
-    </style>
+@media(max-width:1100px){.main{padding:32px 28px 48px}.content{grid-template-columns:1fr}}
+@media(max-width:760px){
+  .layout{flex-direction:column}
+  .sidebar{width:100%;height:auto;position:static;padding:20px 0 18px;overflow:visible}
+  .brand{margin-bottom:12px;padding:0 20px}
+  .nav-label{display:none}
+  .nav-link{padding:10px 20px}
+  .logout-form{margin-top:12px;padding:16px 20px 0}
+  .main{padding:26px 20px 44px}
+  .topbar h1{font-size:30px}
+  .form-card{padding:26px 22px}
+  .row2{grid-template-columns:1fr}
+  .panel{padding:24px 22px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 
 <body>
-    <div class="container">
-        <h1>Book an Appointment</h1>
-        <p class="subtitle">Schedule your healthcare consultation</p>
+<div class="layout">
 
-        {% if messages %}
-            {% for message in messages %}
-                <p class="messages">{{ message }}</p>
-            {% endfor %}
-        {% endif %}
+    <aside class="sidebar">
+        <div class="brand">Smart<span>Healthcare</span></div>
 
-        <form method="POST">
+        <div class="nav-label">Overview</div>
+        <a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a>
+
+        <div class="nav-label">Appointments</div>
+        <a class="nav-link active" href="{% url 'book_appointment' %}" aria-current="page">Book appointment</a>
+        <a class="nav-link" href="{% url 'my_appointments' %}">My appointments</a>
+
+        <div class="nav-label">Health</div>
+        <a class="nav-link" href="{% url 'medical_records' %}">Medical records</a>
+        <a class="nav-link" href="{% url 'upload_medical_record' %}">Upload report</a>
+        <a class="nav-link" href="{% url 'shc_chatbot:assistant' %}">AI assistant</a>
+
+        <form class="logout-form" method="POST" action="{% url 'logout' %}">
             {% csrf_token %}
-
-            {{ form.non_field_errors }}
-
-            <label for="{{ form.doctor.id_for_label }}">Select Doctor</label>
-            {{ form.doctor }}
-            {{ form.doctor.errors }}
-
-            <label for="{{ form.appointment_date.id_for_label }}">Appointment Date</label>
-            {{ form.appointment_date }}
-            {{ form.appointment_date.errors }}
-
-            <label for="{{ form.appointment_time.id_for_label }}">Appointment Time</label>
-            {{ form.appointment_time }}
-            {{ form.appointment_time.errors }}
-
-            <label for="{{ form.reason.id_for_label }}">Reason for Appointment</label>
-            {{ form.reason }}
-            {{ form.reason.errors }}
-
-            <button type="submit">Book Appointment</button>
+            <button class="logout-btn" type="submit">Log out</button>
         </form>
+    </aside>
 
-        <div class="links">
-            <a href="{% url 'my_appointments' %}">My Appointments</a>
-            <a href="{% url 'dashboard' %}">Dashboard</a>
+    <main class="main">
+
+        <div class="crumb"><a href="{% url 'dashboard' %}">Dashboard</a> / Book appointment</div>
+
+        <header class="topbar">
+            <h1>Book an appointment</h1>
+            <p>Choose a doctor and a time that suits you. You can review your bookings under My appointments.</p>
+        </header>
+
+        <div class="content">
+
+            <section>
+                {% if messages %}
+                    <ul class="messages">
+                        {% for message in messages %}
+                            <li>{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                <div class="form-card">
+                    <h2>Appointment details</h2>
+                    <p class="lead">All fields are needed to confirm your request.</p>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="nfe">{{ form.non_field_errors }}</div>
+
+                        <div class="field">
+                            <label for="{{ form.doctor.id_for_label }}">Select doctor</label>
+                            {{ form.doctor }}
+                            {{ form.doctor.errors }}
+                        </div>
+
+                        <div class="row2">
+                            <div class="field">
+                                <label for="{{ form.appointment_date.id_for_label }}">Appointment date</label>
+                                {{ form.appointment_date }}
+                                {{ form.appointment_date.errors }}
+                            </div>
+
+                            <div class="field">
+                                <label for="{{ form.appointment_time.id_for_label }}">Appointment time</label>
+                                {{ form.appointment_time }}
+                                {{ form.appointment_time.errors }}
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="{{ form.reason.id_for_label }}">Reason for appointment</label>
+                            {{ form.reason }}
+                            {{ form.reason.errors }}
+                        </div>
+
+                        <div class="actions">
+                            <button class="btn" type="submit">Book appointment</button>
+                            <a class="textlink" href="{% url 'my_appointments' %}">My appointments</a>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <aside class="side">
+                <div class="panel">
+                    <h3>How it works</h3>
+                    <ol class="steps">
+                        <li>Pick the doctor you want to see.</li>
+                        <li>Choose a date and time.</li>
+                        <li>Briefly describe the reason for your visit.</li>
+                        <li>Submit, then check My appointments.</li>
+                    </ol>
+                </div>
+
+                <div class="panel help">
+                    <h3>Urgent help</h3>
+                    <p>Appointments are not for emergencies. In a medical emergency, call <strong>112</strong> or go to your nearest hospital.</p>
+                </div>
+            </aside>
+
         </div>
-    </div>
+
+    </main>
+</div>
 </body>
 </html>
-```

@@ -30,9 +30,9 @@ class Doctor(models.Model):
     clinic_name = models.CharField(max_length=150, blank=True)
     clinic_address = models.TextField(blank=True)
     photo = models.ImageField(
-    upload_to="doctors/",
-    blank=True,
-    null=True
+        upload_to="doctors/",
+        blank=True,
+        null=True
     )
     available = models.BooleanField(default=True)
     about = models.TextField(blank=True)

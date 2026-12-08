@@ -25,3 +25,5 @@ Thumbs.db
 # Backup files
 *_backup.py
 *_backup.html
+
+.ollama_proxy_token

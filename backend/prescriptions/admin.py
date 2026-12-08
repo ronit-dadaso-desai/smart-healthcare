@@ -11,8 +11,10 @@ class PrescriptionAdmin(admin.ModelAdmin):
         "diagnosis",
         "prescribed_date",
     )
+
     search_fields = (
         "patient__username",
         "diagnosis",
     )
+
     list_filter = ("prescribed_date",)

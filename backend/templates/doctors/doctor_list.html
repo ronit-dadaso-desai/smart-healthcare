@@ -1,276 +1,224 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Doctors | Smart Healthcare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17262b;--body:#3b4c52;--muted:#68797f;--teal:#0b6e68;--deep:#0a3d3f;--soft:#eef3f2;--line:#d9e2e0}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Public Sans',Arial,sans-serif;font-size:16px;line-height:1.65;color:var(--body);background:#fff}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+h1,h2,h3{font-family:'Newsreader',Georgia,serif;color:var(--ink);font-weight:500;line-height:1.12}
 
-    <title>Available Doctors | Smart Healthcare</title>
+.notice{background:var(--deep);color:#d4e6e3;font-size:13px;padding:8px 6%;text-align:center}
 
-    <style>
-        body {
-            margin: 0;
-            padding: 30px;
-            font-family: Arial, sans-serif;
-            background: #f3f7fb;
-            color: #243247;
-        }
+header{display:flex;justify-content:space-between;align-items:center;padding:0 6%;height:72px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.logo{font-family:'Newsreader',serif;font-size:25px;font-weight:600;color:var(--ink);letter-spacing:-.3px}
+.logo span{color:var(--teal)}
+nav{display:flex;align-items:center;gap:28px;font-size:15px}
+nav a:not(.signin){padding:4px 0;background:linear-gradient(var(--teal),var(--teal)) 0 100%/0 2px no-repeat;transition:background-size .25s,color .2s}
+nav a:not(.signin):hover,nav a.current{background-size:100% 2px;color:var(--teal)}
+.signin{border:1.5px solid var(--ink);padding:8px 18px;font-weight:600;font-size:14px;transition:background .2s,color .2s}
+.signin:hover{background:var(--ink);color:#fff}
 
-        h1, h2 {
-            color: #087f8c;
-            text-align: center;
-        }
+.page-head{background:var(--soft);border-bottom:1px solid var(--line)}
+.page-head .inner{max-width:1240px;margin:auto;padding:64px 6% 48px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:14px}
+.crumb a{color:var(--teal);font-weight:500}
+.crumb a:hover{text-decoration:underline}
+.page-head h1{font-size:clamp(36px,4.4vw,56px);letter-spacing:-1.2px;margin-bottom:12px}
+.page-head p{max-width:520px}
 
-        .doctor-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-            align-items: stretch;
-        }
+.search{display:flex;flex-direction:column;gap:6px;min-width:280px}
+.search label{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.search input{font-family:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);width:100%}
+.search input::placeholder{color:#8a9a9f}
 
-        .doctor-card {
-            background: white;
-            padding: 20px;
-            border-radius: 14px;
-            box-shadow: 0 5px 18px rgba(28, 54, 80, 0.08);
-            border: 1px solid #e5edf3;
-            border-top: 4px solid #087f8c;
-            overflow-wrap: anywhere;
-            text-align: center;
-            transition: transform 0.2s ease,
-                        box-shadow 0.2s ease;
-        }
+.wrap{max-width:1240px;margin:auto;padding:48px 6% 90px}
+.count{font-size:14px;color:var(--muted);margin-bottom:24px}
+.count strong{color:var(--ink)}
 
-        .doctor-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 9px 24px rgba(28, 54, 80, 0.13);
-        }
+.doctor-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px;align-items:stretch}
 
-        /* Doctor Photo */
-        .doctor-photo {
-            width: 150px;
-            height: 150px;
-            object-fit: cover;
-            object-position: center top;
-            display: block;
-            border-radius: 10px;
-            margin: 0 auto 18px;
-            background: #eef3f7;
-        }
+.doctor-card{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;transition:box-shadow .25s,border-color .25s,transform .25s}
+.doctor-card:hover{box-shadow:0 14px 34px rgba(16,34,38,.12);border-color:#c3d2cf;transform:translateY(-3px)}
+.photo{aspect-ratio:4/3;background:#dfe9e7;overflow:hidden;border-bottom:3px solid var(--teal)}
+.doctor-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.photo-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#e4eeec;color:var(--teal);font-family:'Newsreader',serif;font-size:64px;font-weight:500}
 
-        .photo-placeholder {
-            width: 150px;
-            height: 150px;
-            border-radius: 10px;
-            background: #e0f2f1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            margin: 0 auto 18px;
-            color: #087f8c;
-            font-weight: 600;
-            box-sizing: border-box;
-        }
+.body{padding:26px 26px 24px;display:flex;flex-direction:column;flex:1}
+.spec{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.doctor-card h3{font-size:27px;letter-spacing:-.4px;margin-bottom:16px}
 
-        /* Doctor Name */
-        .doctor-card h3 {
-            color: #087f8c;
-            margin: 0 0 18px;
-            font-size: 21px;
-        }
+.details{border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.row dt{color:var(--muted);flex-shrink:0}
+.row dd{color:var(--ink);font-weight:500;text-align:right;overflow-wrap:anywhere}
 
-        /* Information Rows */
-        .info-row {
-            display: flex;
-            justify-content: center;
-            align-items: baseline;
-            flex-wrap: wrap;
-            gap: 5px;
-            margin: 12px 0;
-            line-height: 1.6;
-            text-align: center;
-        }
+.fee{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 0}
+.fee span{font-size:13px;color:var(--muted)}
+.fee strong{font-family:'Newsreader',serif;font-size:30px;font-weight:500;color:var(--ink);letter-spacing:-.5px}
 
-        .info-label {
-            font-weight: bold;
-        }
+.clinic{background:var(--soft);padding:16px 18px;margin-top:20px;font-size:14.5px}
+.clinic h4{font-family:'Public Sans',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.clinic .name{color:var(--ink);font-weight:600}
+.clinic .addr{color:var(--body);overflow-wrap:anywhere}
 
-        .info-value {
-            overflow-wrap: anywhere;
-        }
+.about{margin-top:18px;color:var(--muted);font-size:14.5px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 
-        /* Consultation Fee */
-        .fee {
-            color: #16804a;
-            font-weight: bold;
-            font-size: 17px;
-            margin: 14px 0;
-            text-align: center;
-        }
+.empty,.nomatch{border:1px solid var(--line);background:var(--soft);padding:40px 32px;max-width:560px}
+.empty h2,.nomatch h2{font-size:26px;margin-bottom:8px}
+.nomatch{display:none}
 
-        /* Clinic Details */
-        .clinic-info {
-            background: #f3f7fb;
-            padding: 12px;
-            border-radius: 8px;
-            margin-top: 15px;
-            text-align: center;
-        }
+.back{margin-top:44px}
+.textlink{font-weight:600;color:var(--ink);border-bottom:2px solid var(--teal);padding-bottom:2px;transition:color .2s}
+.textlink:hover{color:var(--teal)}
 
-        .clinic-info h4 {
-            color: #087f8c;
-            margin: 5px 0 12px;
-            font-size: 17px;
-        }
+footer{background:#102226;color:#7f9498;padding:26px 6%;font-size:13px;text-align:center}
 
-        /* About Doctor */
-        .about {
-            margin-top: 15px;
-            color: #526274;
-            line-height: 1.6;
-            text-align: center;
-        }
-
-        /* Back to Home */
-        .back-link {
-            text-align: center;
-            margin-top: 25px;
-        }
-
-        a {
-            color: #087f8c;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        /* Mobile Responsive */
-        @media (max-width: 600px) {
-            body {
-                padding: 15px;
-            }
-
-            .doctor-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .doctor-card {
-                padding: 18px;
-            }
-        }
-    </style>
+@media(max-width:620px){
+  header{height:auto;flex-direction:column;gap:10px;padding:14px 5%}
+  nav{gap:16px;flex-wrap:wrap;justify-content:center;font-size:14px}
+  .page-head .inner{padding:44px 6% 36px}
+  .search{min-width:0;width:100%}
+  .wrap{padding:36px 6% 64px}
+  .doctor-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.doctor-card:hover{transform:none}}
+</style>
 </head>
 
 <body>
 
-    <h1>Smart Healthcare</h1>
-    <h2>Available Doctors</h2>
+<div class="notice">For general information only. In a medical emergency, call your local emergency number (112 in India).</div>
 
-    <div class="doctor-grid">
+<header>
+    <a href="/" class="logo">Smart<span>Healthcare</span></a>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/doctors/" class="current">Doctors</a>
+        <a href="/prescriptions/">Prescriptions</a>
+        <a href="/accounts/login/" class="signin">Sign in</a>
+    </nav>
+</header>
+
+<section class="page-head">
+    <div class="inner">
+        <div>
+            <div class="crumb"><a href="/">Home</a> / Doctors</div>
+            <h1>Our doctors</h1>
+            <p>Browse doctors by name or specialization, and check qualifications, experience and fees before you choose.</p>
+        </div>
+
+        {% if doctors %}
+        <div class="search">
+            <label for="doctorSearch">Search doctors</label>
+            <input type="search" id="doctorSearch" placeholder="Name or specialization" autocomplete="off">
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<main class="wrap">
+
+    {% if doctors %}
+    <p class="count" aria-live="polite"><strong id="shown">{{ doctors|length }}</strong> of {{ doctors|length }} doctors shown</p>
+    {% endif %}
+
+    <div class="doctor-grid" id="doctorGrid">
 
         {% for doctor in doctors %}
 
-            <div class="doctor-card">
+            <article class="doctor-card" data-search="{{ doctor.name|lower }} {{ doctor.specialization|lower }}">
 
-                <!-- Doctor Photo -->
-                {% if doctor.photo %}
-                    <img
-                        src="{{ doctor.photo.url }}"
-                        alt="Dr. {{ doctor.name }}"
-                        class="doctor-photo"
-                    >
-                {% else %}
-                    <div class="photo-placeholder">
-                        Doctor Photo
-                    </div>
-                {% endif %}
+                <div class="photo">
+                    {% if doctor.photo %}
+                        <img src="{{ doctor.photo.url }}" alt="Dr. {{ doctor.name }}" class="doctor-photo" loading="lazy">
+                    {% else %}
+                        <div class="photo-placeholder" aria-hidden="true">{{ doctor.name|slice:":1"|upper }}</div>
+                    {% endif %}
+                </div>
 
-                <!-- Doctor Name -->
-                <h3>Dr. {{ doctor.name }}</h3>
+                <div class="body">
+                    <div class="spec">{{ doctor.specialization }}</div>
+                    <h3>Dr. {{ doctor.name }}</h3>
 
-                <!-- Specialization -->
-                <p class="info-row">
-                    <span class="info-label">Specialization:</span>
-                    <span class="info-value">
-                        {{ doctor.specialization }}
-                    </span>
-                </p>
+                    <dl class="details">
+                        <div class="row"><dt>Qualification</dt><dd>{{ doctor.qualification }}</dd></div>
+                        <div class="row"><dt>Experience</dt><dd>{{ doctor.experience_years }} years</dd></div>
+                    </dl>
 
-                <!-- Qualification -->
-                <p class="info-row">
-                    <span class="info-label">Qualification:</span>
-                    <span class="info-value">
-                        {{ doctor.qualification }}
-                    </span>
-                </p>
-
-                <!-- Experience -->
-                <p class="info-row">
-                    <span class="info-label">Experience:</span>
-                    <span class="info-value">
-                        {{ doctor.experience_years }} years
-                    </span>
-                </p>
-
-                <!-- Consultation Fee -->
-                <p class="fee">
-                    Consultation Fee: ₹{{ doctor.consultation_fee }}
-                </p>
-
-                <!-- Clinic Information -->
-                {% if doctor.clinic_name or doctor.clinic_address %}
-
-                    <div class="clinic-info">
-
-                        <h4>Clinic Details</h4>
-
-                        {% if doctor.clinic_name %}
-                            <p class="info-row">
-                                <span class="info-label">Clinic:</span>
-                                <span class="info-value">
-                                    {{ doctor.clinic_name }}
-                                </span>
-                            </p>
-                        {% endif %}
-
-                        {% if doctor.clinic_address %}
-                            <p class="info-row">
-                                <span class="info-label">Address:</span>
-                                <span class="info-value">
-                                    {{ doctor.clinic_address|linebreaksbr }}
-                                </span>
-                            </p>
-                        {% endif %}
-
+                    <div class="fee">
+                        <span>Consultation fee</span>
+                        <strong>₹{{ doctor.consultation_fee }}</strong>
                     </div>
 
-                {% endif %}
+                    {% if doctor.clinic_name or doctor.clinic_address %}
+                        <div class="clinic">
+                            <h4>Clinic</h4>
+                            {% if doctor.clinic_name %}<div class="name">{{ doctor.clinic_name }}</div>{% endif %}
+                            {% if doctor.clinic_address %}<div class="addr">{{ doctor.clinic_address|linebreaksbr }}</div>{% endif %}
+                        </div>
+                    {% endif %}
 
-                <!-- About Doctor -->
-                {% if doctor.about %}
-                    <p class="about">
-                        {{ doctor.about }}
-                    </p>
-                {% endif %}
+                    {% if doctor.about %}
+                        <p class="about">{{ doctor.about }}</p>
+                    {% endif %}
+                </div>
 
-            </div>
+            </article>
 
         {% empty %}
 
-            <p>No doctors are currently available.</p>
+            <div class="empty">
+                <h2>No doctors available yet</h2>
+                <p>Doctors will appear here once they are added to the platform. Please check back soon.</p>
+            </div>
 
         {% endfor %}
 
     </div>
 
-    <div class="back-link">
-        <a href="/">Back to Home</a>
+    {% if doctors %}
+    <div class="nomatch" id="noMatch">
+        <h2>No matching doctors</h2>
+        <p>Try a different name or specialization.</p>
     </div>
+    {% endif %}
+
+    <div class="back"><a href="/" class="textlink">Back to home</a></div>
+
+</main>
+
+<footer>&copy; 2026 Smart Healthcare Platform. All rights reserved.</footer>
+
+{% if doctors %}
+<script>
+(function(){
+  var input=document.getElementById('doctorSearch');
+  var cards=document.querySelectorAll('#doctorGrid .doctor-card');
+  var shown=document.getElementById('shown');
+  var none=document.getElementById('noMatch');
+  if(!input)return;
+  input.addEventListener('input',function(){
+    var q=input.value.trim().toLowerCase(),n=0;
+    cards.forEach(function(c){
+      var ok=!q||c.getAttribute('data-search').indexOf(q)!==-1;
+      c.style.display=ok?'':'none';
+      if(ok)n++;
+    });
+    shown.textContent=n;
+    none.style.display=n?'none':'block';
+  });
+})();
+</script>
+{% endif %}
 
 </body>
 </html>
-```

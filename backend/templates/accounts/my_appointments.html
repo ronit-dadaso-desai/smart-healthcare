@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,110 +5,249 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Appointments | Smart Healthcare</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-        * {
-            box-sizing: border-box;
+        :root {
+            --bg: #f5f7fa;
+            --surface: #ffffff;
+            --border: #e3e8ee;
+            --text: #1b2733;
+            --muted: #5f6f7e;
+            --primary: #0b6e7a;
+            --primary-dark: #095661;
+            --primary-soft: #e6f3f5;
+            --danger: #b42318;
+            --danger-soft: #fdecec;
+            --success-bg: #e8f5ec;
+            --success-text: #1e6b3a;
+            --error-bg: #fdecec;
+            --error-text: #a12626;
+            --radius: 10px;
         }
 
+        * { box-sizing: border-box; }
+
         body {
+            font-family: "Inter", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
             margin: 0;
-            padding: 30px 15px;
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            color: #1e293b;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
         }
 
         .container {
-            max-width: 1000px;
-            margin: auto;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 40px 20px 56px;
         }
 
-        h1 {
-            color: #0f766e;
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #7cc4cd;
+            outline-offset: 2px;
         }
 
-        .top-bar {
+        /* Back link */
+        .back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        .back:hover { color: var(--primary); }
+
+        /* Header */
+        .header {
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-end;
+            gap: 16px;
             flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 25px;
+            padding-bottom: 24px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid var(--border);
+        }
+        .header h1 {
+            margin: 0 0 4px;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .header p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 15px;
         }
 
+        /* Buttons */
         .btn {
-            display: inline-block;
-            padding: 11px 16px;
-            background: #0f766e;
-            color: white;
-            text-decoration: none;
-            border-radius: 7px;
-            border: none;
-            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary);
+            color: #fff;
+            padding: 11px 18px;
             font-size: 14px;
+            font-weight: 600;
+            font-family: inherit;
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.15s;
         }
+        .btn:hover { background: var(--primary-dark); }
 
         .cancel-btn {
-            padding: 10px 16px;
-            background: #dc3545;
-            color: white;
-            border: none;
-            border-radius: 7px;
-            cursor: pointer;
+            background: var(--surface);
+            color: var(--danger);
+            border: 1px solid #f0b8b3;
+            padding: 8px 14px;
             font-size: 14px;
+            font-weight: 600;
+            font-family: inherit;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .cancel-btn:hover { background: var(--danger-soft); }
+
+        /* Messages */
+        .message {
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            background: var(--success-bg);
+            color: var(--success-text);
+            border: 1px solid #c8e6d1;
+        }
+        .message.error {
+            background: var(--error-bg);
+            color: var(--error-text);
+            border-color: #f3c7c7;
         }
 
-        .cancel-btn:hover {
-            background: #b91c1c;
+        /* Appointments */
+        .appointment-list {
+            display: grid;
+            gap: 14px;
         }
 
         .appointment {
-            background: white;
-            padding: 22px;
-            margin-bottom: 18px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 22px;
+        }
+
+        .appointment-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
         }
 
         .appointment h2 {
-            margin-top: 0;
-            color: #0f766e;
-        }
-
-        .status {
-            display: inline-block;
-            padding: 6px 12px;
-            border-radius: 20px;
-            background: #fef3c7;
-            color: #92400e;
-            font-size: 13px;
-            font-weight: bold;
-        }
-
-        .empty {
-            padding: 35px;
-            background: white;
-            border-radius: 12px;
-            text-align: center;
-            color: #64748b;
-        }
-
-        .reason {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
             overflow-wrap: anywhere;
         }
 
-        .message {
-            padding: 12px 16px;
-            margin-bottom: 18px;
-            background: #d1fae5;
-            color: #065f46;
-            border-radius: 7px;
+        /* Status badges */
+        .status {
+            flex-shrink: 0;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            background: #fef3c7;
+            color: #8a4b08;
+        }
+        .status-confirmed,
+        .status-approved {
+            background: var(--success-bg);
+            color: var(--success-text);
+        }
+        .status-completed {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+        }
+        .status-cancelled,
+        .status-canceled,
+        .status-rejected {
+            background: var(--error-bg);
+            color: var(--error-text);
         }
 
-        .back-link {
-            display: inline-block;
-            margin-top: 15px;
-            color: #0f766e;
+        /* Details */
+        .details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px 24px;
+            margin: 0;
+        }
+        .details dt {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 2px;
+        }
+        .details dd {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        .details .full { grid-column: 1 / -1; }
+        .details .reason {
+            font-weight: 400;
+            overflow-wrap: anywhere;
+            max-width: 70ch;
+        }
+
+        .appointment-actions {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+        .appointment-actions form { margin: 0; }
+
+        /* Empty state */
+        .empty {
+            background: var(--surface);
+            border: 1px dashed #c5cfd9;
+            border-radius: var(--radius);
+            padding: 48px 24px;
+            text-align: center;
+        }
+        .empty h2 {
+            margin: 0 0 6px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .empty p {
+            margin: 0 0 20px;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 28px 16px 40px; }
+            .header h1 { font-size: 24px; }
+            .header .btn { width: 100%; justify-content: center; }
+            .details { grid-template-columns: 1fr; }
+            .cancel-btn { width: 100%; }
         }
     </style>
 </head>
@@ -117,80 +255,78 @@
 <body>
     <div class="container">
 
-        <div class="top-bar">
+        <a class="back" href="{% url 'dashboard' %}">&larr; Back to dashboard</a>
+
+        <div class="header">
             <div>
-                <h1>My Appointments</h1>
-                <p>View your healthcare appointments</p>
+                <h1>My appointments</h1>
+                <p>Review and manage your healthcare visits.</p>
             </div>
 
-            <a class="btn" href="{% url 'book_appointment' %}">
-                + Book Appointment
-            </a>
+            <a class="btn" href="{% url 'book_appointment' %}">+ Book appointment</a>
         </div>
 
         {% if messages %}
             {% for message in messages %}
-                <div class="message">{{ message }}</div>
+                <div class="message{% if message.tags == 'error' %} error{% endif %}" role="status">{{ message }}</div>
             {% endfor %}
         {% endif %}
 
         {% if appointments %}
-            {% for appointment in appointments %}
-                <div class="appointment">
+            <div class="appointment-list">
+                {% for appointment in appointments %}
+                    <article class="appointment">
 
-                    <h2>{{ appointment.doctor_name }}</h2>
+                        <div class="appointment-head">
+                            <h2>{{ appointment.doctor_name }}</h2>
+                            <span class="status status-{{ appointment.status|lower }}">
+                                {{ appointment.status }}
+                            </span>
+                        </div>
 
-                    <p>
-                        <strong>Date:</strong>
-                        {{ appointment.appointment_date|date:"d M Y" }}
-                    </p>
+                        <dl class="details">
+                            <div>
+                                <dt>Date</dt>
+                                <dd>{{ appointment.appointment_date|date:"d M Y" }}</dd>
+                            </div>
 
-                    <p>
-                        <strong>Time:</strong>
-                        {{ appointment.appointment_time|time:"h:i A" }}
-                    </p>
+                            <div>
+                                <dt>Time</dt>
+                                <dd>{{ appointment.appointment_time|time:"h:i A" }}</dd>
+                            </div>
 
-                    <p>
-                        <strong>Status:</strong>
-                        <span class="status">
-                            {{ appointment.status }}
-                        </span>
-                    </p>
+                            <div class="full">
+                                <dt>Reason for visit</dt>
+                                <dd class="reason">{{ appointment.reason }}</dd>
+                            </div>
+                        </dl>
 
-                    <p class="reason">
-                        <strong>Reason:</strong>
-                        {{ appointment.reason }}
-                    </p>
+                        {% if appointment.status == "Pending" %}
+                            <div class="appointment-actions">
+                                <form method="POST"
+                                      action="{% url 'cancel_appointment' appointment.id %}"
+                                      onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+                                    {% csrf_token %}
 
-                    {% if appointment.status == "Pending" %}
-                        <form method="POST"
-                              action="{% url 'cancel_appointment' appointment.id %}"
-                              onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
-                            {% csrf_token %}
+                                    <button type="submit" class="cancel-btn">
+                                        Cancel appointment
+                                    </button>
+                                </form>
+                            </div>
+                        {% endif %}
 
-                            <button type="submit" class="cancel-btn">
-                                Cancel Appointment
-                            </button>
-                        </form>
-                    {% endif %}
-
-                </div>
-            {% endfor %}
+                    </article>
+                {% endfor %}
+            </div>
 
         {% else %}
             <div class="empty">
                 <h2>No appointments yet</h2>
-                <p>Book your first appointment to see it here.</p>
+                <p>Book your first appointment and it will show up here.</p>
 
-                <a class="btn" href="{% url 'book_appointment' %}">
-                    Book Now
-                </a>
+                <a class="btn" href="{% url 'book_appointment' %}">Book appointment</a>
             </div>
         {% endif %}
-
-        <a class="back-link" href="{% url 'dashboard' %}">
-            ← Back to Dashboard
-        </a>
 
     </div>
 </body>
